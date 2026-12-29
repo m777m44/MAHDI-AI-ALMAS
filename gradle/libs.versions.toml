@@ -1,6 +1,6 @@
 [versions]
 androidGradlePlugin = "9.5.1"
-androidNdk = "27.1.12297006"
+androidNdk = "31.0.16996043"
 androidxCore = "1.18.0"
 androidxLifecycle = "2.10.0"
 androidxActivity = "1.13.0"

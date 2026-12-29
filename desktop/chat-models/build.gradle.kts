@@ -5,7 +5,7 @@ plugins {
 }
 
 kotlin {
-    jvmToolchain(21)
+    jvmToolchain(17)
     sourceSets.named("main") {
         kotlin.srcDir("../../chat-models/src/main/java")
     }

@@ -11,7 +11,7 @@ val generateStrings = tasks.register<GenerateStringsTask>("generateStrings") {
 }
 
 kotlin {
-    jvmToolchain(21)
+    jvmToolchain(17)
     sourceSets.named("main") {
         kotlin.srcDir(generateStrings.flatMap { it.outputDir })
         kotlin.srcDir("../../i18n-core/src/main/java")

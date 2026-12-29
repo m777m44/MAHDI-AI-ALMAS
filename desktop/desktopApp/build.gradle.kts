@@ -29,7 +29,7 @@ configurations.configureEach {
 }
 
 kotlin {
-    jvmToolchain(21)
+    jvmToolchain(17)
     sourceSets.named("main") {
         kotlin.srcDir("../../app/src/main/java/ai/antigem")
         kotlin.srcDir("../../app/src/main/java/ai/antigem/data/remote/core")

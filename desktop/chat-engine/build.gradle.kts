@@ -4,7 +4,7 @@ plugins {
 }
 
 kotlin {
-    jvmToolchain(21)
+    jvmToolchain(17)
     sourceSets.named("main") {
         kotlin.srcDir("../../chat-engine/src/main/java")
         kotlin.exclude("**/InlineMediaStore.kt", "**/AndroidTrajectoryParser.kt")
