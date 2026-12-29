@@ -152,15 +152,12 @@ internal class PublishedUpdates(
         val feed = readFeed()
         parseManifest(feed)?.let { return it }
         // Legacy published.json feed fallback: pick the highest matching channel.
-        if (alpha) return feed["alpha"]?.let { entry(it.jsonObject, "alpha") }
+        if (alpha) return feed["alpha"]?.let { entry(it.jsonObject, "alpha").toManifest() }
         val stable = entry(feed, "stable")
         if (!installedBeta && !includeBeta) return stable.toManifest()
         val preview = feed["beta"]?.let { entry(it.jsonObject, "beta") } ?: return stable.toManifest()
-        return (if (preview.name.substringBefore('-').let(::semver) > stable.name.substringBefore('-').let(::semver)) preview else stable).toManifest()
+        return (if (preview.code > stable.code) preview else stable).toManifest()
     }
-
-    private fun semver(v: String): List<java.math.BigInteger> =
-        v.split('.').map { it.toBigIntegerOrNull() ?: java.math.BigInteger.ZERO }
 
     private fun entry(block: JsonObject, channel: String): LegacyRelease {
         val release = json.decodeFromJsonElement<LegacyRelease>(block)

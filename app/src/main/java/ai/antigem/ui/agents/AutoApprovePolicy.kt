@@ -30,7 +30,7 @@ private val installPattern = Regex(
 
 private val safetyDenyList = listOf(
     // rm -rf /, rm -fr /*, rm -rf ~, rm -rf $HOME, rm -rf /system, rm -rf /data
-    Regex("""(?:^|[;&|]\s*)rm\s+(?:-[a-zA-Z]*[rf][a-zA-Z]*\s+|--recursive\s+|--force\s+)+(?:/|/\*|~|\$HOME|/root|/system|/data)(?:\s|$|/)"""),
+    Regex("""(?:^|[;&|]\s*)rm\s+(?:-[a-zA-Z]*[rf][a-zA-Z]*\s+|--recursive\s+|--force\s+)+(?:/|/\*|~|\${'$'}HOME|/root|/system|/data)(?:\s|$|/)"""),
     // filesystem creation / wipe
     Regex("""\bmkfs(?:\.[a-z0-9]+)?\b""", RegexOption.IGNORE_CASE),
     // raw block device writes
