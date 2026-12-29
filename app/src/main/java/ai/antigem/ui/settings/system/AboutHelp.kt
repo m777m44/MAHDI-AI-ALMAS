@@ -207,10 +207,19 @@ internal fun AppInformation() {
                 SettingsGroupLabel(details.resourcesRepository)
                 SettingsRowGroup(listOf(
                     link(details.discordCommunity, stringResource(R.string.discord_invite_url), Icons.Outlined.Forum),
-                    link(details.githubRepository, "https://github.com/antigem/antigem", Icons.Outlined.Code),
-                    link(details.releaseChangelogs, "https://github.com/antigem/antigem/releases", Icons.Outlined.History)
+                    link(details.githubRepository, "https://github.com/zxcvbnm0099/MAHDI-AI-ALMAS", Icons.Outlined.Code),
+                    link(details.releaseChangelogs, "https://github.com/zxcvbnm0099/MAHDI-AI-ALMAS/releases", Icons.Outlined.History)
                 ))
             }
+        }
+        ConnectionCard {
+            Text(
+                L.autoApprove.copyright,
+                modifier = Modifier.fillMaxWidth().padding(16.dp),
+                fontSize = 13.sp,
+                lineHeight = 18.sp,
+                fontWeight = FontWeight.Medium
+            )
         }
     }
 }

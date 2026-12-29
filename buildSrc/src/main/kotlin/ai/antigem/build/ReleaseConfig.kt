@@ -7,7 +7,7 @@ import java.io.File
 /** The app and its bundled am.apk must agree on the package that owns the Android UID. */
 class ReleaseConfig(project: Project) {
     companion object {
-        const val STABLE_APP_ID = "ai.antigem"
+        const val STABLE_APP_ID = "ai.mahdial"
     }
 
     val versionFile = project.rootProject.file("version.json")
@@ -31,7 +31,7 @@ class ReleaseConfig(project: Project) {
     fun appId(buildType: String): String {
         val id = idOverride ?: when {
             // The x86_64 debug rootfs is still prepared with stable package paths.
-            buildType == "debug" -> if (isX86) STABLE_APP_ID else "ai.antidev"
+            buildType == "debug" -> if (isX86) STABLE_APP_ID else "ai.mahdev1"
             isAlpha -> "ai.antialp"
             else -> STABLE_APP_ID
         }
@@ -42,10 +42,10 @@ class ReleaseConfig(project: Project) {
     }
 
     fun appName(buildType: String): String = nameOverride ?: when {
-        buildType == "debug" -> "AntiGem Dev"
-        isAlpha -> "Alpha"
-        isBeta -> "AntiGem Beta"
-        else -> "AntiGem"
+        buildType == "debug" -> "MAHDI AI ALMAS Dev"
+        isAlpha -> "MAHDI ALMAS Alpha"
+        isBeta -> "MAHDI AI ALMAS Beta"
+        else -> "MAHDI AI ALMAS"
     }
 }
 
@@ -104,7 +104,7 @@ private fun readRelease(json: Map<*, *>, channel: String): Release {
 
     val name = json["version_name"]
     val suffix = if (stable) "" else """-$channel\.[1-9]\d*"""
-    val pattern = Regex("""\d+\.\d+\.\d+$suffix""")
+    val pattern = Regex("""\d+\.\d+\.\d+(?:(?:-beta\.[1-9]\d*)|(?:-alpha\.[1-9]\d*)|(?:-MAHDI-ALMAS))?$suffix""")
     if (name !is String || !pattern.matches(name)) versionJsonError(
         if (name == null) "\"version_name\" is missing$where"
         else "\"version_name\"$where must look like ${if (stable) "3.0.0" else "3.0.0-$channel.1"}, not ${shown(name)}")
