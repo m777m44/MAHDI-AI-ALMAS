@@ -2383,6 +2383,9 @@ All files created here persist inside the application.
         if (customEnv != null) {
             env.putAll(customEnv)
         }
+        for ((key, value) in ai.antigem.data.preferences.AutoApproveSetting.environment()) {
+            if (!env.containsKey(key)) env[key] = value
+        }
 
         val shellBinary = if (context != null) {
             val bin = File(termuxFilesDir(context), "usr/bin")
@@ -2562,6 +2565,7 @@ All files created here persist inside the application.
         pb.directory(File(paths.getValue("HOME")))
         val env = pb.environment()
         env.putAll(paths)
+        env.putAll(ai.antigem.data.preferences.AutoApproveSetting.environment())
         env["TERM"] = "xterm-256color"
         env["COLORTERM"] = "truecolor"
         env["LANG"] = "en_US.UTF-8"
@@ -2630,6 +2634,7 @@ All files created here persist inside the application.
         pb.directory(File(paths.getValue("HOME")))
         val env = pb.environment()
         env.putAll(paths)
+        env.putAll(ai.antigem.data.preferences.AutoApproveSetting.environment())
         env["DEBIAN_FRONTEND"] = "noninteractive"
         env["TERM"] = "xterm-256color"
         env["COLORTERM"] = "truecolor"

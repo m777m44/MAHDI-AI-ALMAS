@@ -62,7 +62,8 @@ internal fun SettingsDirectory(
             L.settings.personal.messages to listOf(
                 link(MESSAGE_DETAILS, SettingsHomeIcons.Info), link(AGENT_STEPS, SettingsHomeIcons.Order),
                 link(CHAT_LINKS, SettingsHomeIcons.Link), link(STEM_RENDERING, SettingsHomeIcons.Math),
-                link(READ_ALOUD, SettingsHomeIcons.Voice), link(MESSAGE_QUEUE, SettingsHomeIcons.Clock)
+                link(READ_ALOUD, SettingsHomeIcons.Voice), link(MESSAGE_QUEUE, SettingsHomeIcons.Clock),
+                link(AUTO_APPROVE, Icons.Outlined.VerifiedUser)
             ),
             L.settings.personal.layout to listOf(
                 link(CHAT_HEADER, SettingsHomeIcons.Appearance), link(AGENT_PICKER, SettingsHomeIcons.Agents), link(CHAT_SIDEBAR, SettingsHomeIcons.Sidebar),

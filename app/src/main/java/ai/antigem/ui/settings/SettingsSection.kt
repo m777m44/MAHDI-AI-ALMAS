@@ -155,6 +155,7 @@ enum class SettingsSection(private val titleText: () -> String, private val subt
     ENVIRONMENT({ L.settings.environment.title }, { L.settings.environment.hint }),
     GLOBAL_CONTEXT({ L.settings.dialog.globalContext }, { L.settings.dialog.whatEveryChatIsToldAbout }),
     MESSAGE_QUEUE({ L.queue.title }, { L.queue.subtitle }),
+    AUTO_APPROVE({ L.autoApprove.title }, { L.autoApprove.subtitle }),
     AGENT_MEMORY({ L.settings.dialog.agentMemoryHistory }, { L.settings.dialog.memoriesEveryAgentKeepsAcrossChats }),
     AGENT_HISTORY({ L.settings.dialog.savedChats }, { L.settings.dialog.theChatHistoryTheAgentsCan }),
     MEMORY_LIST({ L.settings.agents.manage }, { L.settings.agents.management }),
@@ -274,7 +275,7 @@ enum class SettingsSection(private val titleText: () -> String, private val subt
         LANGUAGE_STORE, LANGUAGE_CREATE -> LANGUAGE
         HOME_WIDGETS, HOME_LOOK, HOME_CHATS, HOME_MENU, HOME_SCRIPTS, HOME_TERMINAL, HOME_SECURITY -> HOME_SCREEN
         STEM_BUNDLE, STEM_INSTRUCTIONS -> STEM_RENDERING
-        MESSAGE_QUEUE, STEM_RENDERING, FLOATING_PILLS, BOTTOM_NAVIGATION -> CHAT_NAVIGATION
+        MESSAGE_QUEUE, AUTO_APPROVE, STEM_RENDERING, FLOATING_PILLS, BOTTOM_NAVIGATION -> CHAT_NAVIGATION
         ANTIGRAVITY, CLAUDE, OPENCODE, CODEX, DSH, LOCAL, AGENT_SELECTION -> AGENTS
         SERVERS, CONNECT_PC, GITHUB, GITLAB -> CONNECTIONS
         ADB_CONNECT, ANDROID_AUTOMATION, NETWORK_INTERCEPTOR, REA, ANDROID_DEV -> DEVICE_TOOLS

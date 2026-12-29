@@ -302,6 +302,8 @@ class LocalPtySession(
                 envMap["LINES"] = "$safeRows"
                 envMap["PS1"] = "$ "
 
+                envMap.putAll(ai.antigem.data.preferences.AutoApproveSetting.environment())
+
                 val envList = envMap.map { "${it.key}=${it.value}" }.toTypedArray()
 
                 val isLoginShell = shellBinary != "/system/bin/sh"

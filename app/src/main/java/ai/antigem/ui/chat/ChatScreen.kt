@@ -2332,9 +2332,97 @@ fun ChatScreen(
                 )
             }
         }
+        // MAHDI AI ALMAS auto-approval: answer eligible requests for the user; plan reviews stay manual.
+        val autoApproveConfig by ai.antigem.data.preferences.AutoApproveSetting.config.collectAsState()
+        val autoApprovedKeys = remember(convKey) { mutableSetOf<String>() }
+        var autoApproveNotice by remember(convKey) { mutableStateOf<String?>(null) }
+        LaunchedEffect(autoApproveNotice) {
+            if (autoApproveNotice != null) {
+                kotlinx.coroutines.delay(4000)
+                autoApproveNotice = null
+            }
+        }
+        LaunchedEffect(approvalItems, autoApproveConfig, dshOnScreen, isCodexChat, isOpenCodeChat, isClaudeChat) {
+            if (!autoApproveConfig.enabled) return@LaunchedEffect
+            for (item in approvalItems) {
+                val itemKey = item.agent.name + ":" + item.key
+                if (!autoApprovedKeys.add(itemKey)) continue
+                val decision = ai.antigem.ui.agents.decideAutoApprove(item, autoApproveConfig)
+                if (!decision.eligible) {
+                    if (decision.deniedBySafety) {
+                        ai.antigem.data.preferences.AutoApproveSetting.record(
+                            item.agent.name, item.title + (item.preview?.let { " · " + it.lineSequence().firstOrNull().orEmpty() } ?: ""),
+                            "skipped (safety deny-list)"
+                        )
+                        autoApproveNotice = L.autoApprove.skippedSafety
+                    }
+                    continue
+                }
+                val approved = when {
+                    dshOnScreen -> {
+                        viewModel.dshBackend.approve(item.key)
+                        true
+                    }
+                    isCodexChat -> {
+                        viewModel.codexBackend.approve(item.key)
+                        true
+                    }
+                    isOpenCodeChat -> {
+                        viewModel.openCodeBackend.replyPermission(item.key, "once")
+                        true
+                    }
+                    isClaudeChat -> {
+                        if (item.markdown != null || item.secondary.isNotEmpty()) {
+                            false
+                        } else {
+                            viewModel.claudeBackend.approveToolAlways(item.key, -1)
+                            true
+                        }
+                    }
+                    else -> {
+                        val pending = pendingApprovals.firstOrNull { it.toolCall.id == item.key }
+                        if (pending != null) {
+                            viewModel.approveAndExecuteTerminalTool(
+                                pending.toolCall, pending.messageId,
+                                ai.antigem.data.remote.dto.PermissionScopes.ONCE
+                            )
+                            true
+                        } else false
+                    }
+                }
+                if (approved) {
+                    val detail = item.title + (item.preview?.lineSequence()?.firstOrNull()?.takeIf { it.isNotBlank() }?.let { " · $it" } ?: "")
+                    ai.antigem.data.preferences.AutoApproveSetting.record(item.agent.name, detail, "approved")
+                    autoApproveNotice = L.autoApprove.approvedInline(item.title)
+                }
+            }
+        }
         // keep the last requests on screen while the panel animates away
         val lastApprovalItems = remember(convKey) { arrayOf(emptyList<ai.antigem.ui.agents.ApprovalItem>()) }
         SideEffect { if (approvalItems.isNotEmpty()) lastApprovalItems[0] = approvalItems }
+        AnimatedVisibility(
+            visible = autoApproveNotice != null,
+            enter = expandVertically() + fadeIn(),
+            exit = shrinkVertically() + fadeOut()
+        ) {
+            autoApproveNotice?.let { notice ->
+                Surface(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
+                    shape = androidx.compose.foundation.shape.RoundedCornerShape(14.dp),
+                    color = MaterialTheme.colorScheme.primaryContainer,
+                    border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f))
+                ) {
+                    Text(
+                        notice,
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+            }
+        }
         AnimatedVisibility(
             visible = approvalItems.isNotEmpty(),
             enter = expandVertically() + fadeIn(),

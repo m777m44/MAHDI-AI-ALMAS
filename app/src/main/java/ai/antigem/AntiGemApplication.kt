@@ -107,6 +107,7 @@ class AntiGemApplication : Application(), coil.ImageLoaderFactory, androidx.work
         ai.antigem.data.preferences.ReplyCostSetting.init(this)
         // jump-to-bottom button position, opacity, idle fade and gap above the input box
         ai.antigem.data.preferences.JumpButtonSetting.init(this)
+        ai.antigem.data.preferences.AutoApproveSetting.init(this)
         // the saved appearance, before the first screen draws
         ai.antigem.theme.ThemeManager.init(this)
         ai.antigem.theme.ModernUi.init(this)
